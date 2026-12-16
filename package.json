@@ -1,0 +1,14 @@
+{
+  "name": "casing-handling-course",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Arabic RTL training site: casing running and tubular handling equipment across four families (hand tools, AutoFill, FMS, casing spider) for rig technicians",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/site-build.mjs",
+    "serve": "python -m http.server 8767 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "marked": "^18.4.1"
+  }
+}

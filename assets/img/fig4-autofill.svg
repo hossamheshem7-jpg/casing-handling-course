@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
+  <rect width="880" height="660" rx="18" fill="#f5f8fa"/>
+  <text x="850" y="34" text-anchor="end" font-size="19" font-weight="800" fill="#0b4f6c">منظومة DrawWorks AutoFill — من الـTop Drive للـAutoValve</text>
+
+  <!-- top drive -->
+  <rect x="250" y="54" width="200" height="50" rx="10" fill="#0b4f6c"/>
+  <text x="350" y="86" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Top Drive / Hook</text>
+
+  <!-- spacers -->
+  <rect x="320" y="120" width="60" height="128" rx="6" fill="#c9dce6" stroke="#5b7c8d" stroke-width="2.5"/>
+  <line x1="320" y1="152" x2="380" y2="152" stroke="#5b7c8d" stroke-width="2"/>
+  <line x1="320" y1="184" x2="380" y2="184" stroke="#5b7c8d" stroke-width="2"/>
+  <line x1="320" y1="216" x2="380" y2="216" stroke="#5b7c8d" stroke-width="2"/>
+  <!-- spacer bracket -->
+  <path d="M292 120 L276 120 L276 248 L292 248" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="266" y="176" text-anchor="end" font-size="13.5" font-weight="700" fill="#c0392b">Spacers</text>
+  <text x="266" y="196" text-anchor="end" font-size="13" fill="#c0392b">≤ 10 ft</text>
+
+  <!-- circulator -->
+  <rect x="286" y="262" width="128" height="74" rx="10" fill="#e0a800" stroke="#8a6700" stroke-width="2.5"/>
+  <text x="350" y="295" text-anchor="middle" font-size="14.5" font-weight="800" fill="#4a3800">Circulator</text>
+  <text x="350" y="316" text-anchor="middle" font-size="11.5" fill="#4a3800">Cup + Gage Ring</text>
+  <!-- cup seal -->
+  <path d="M276 336 L424 336 L404 380 L296 380 Z" fill="#ffd75e" stroke="#8a6700" stroke-width="2.5"/>
+  <text x="350" y="364" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4a3800">Cup Seal</text>
+
+  <!-- hose -->
+  <path d="M286 300 C 190 300, 190 380, 250 410 C 290 430, 310 420, 330 430" fill="none" stroke="#0e6b8f" stroke-width="7" stroke-linecap="round"/>
+  <text x="150" y="352" font-size="13.5" font-weight="700" fill="#0e6b8f">FlexHose</text>
+  <text x="150" y="372" font-size="12.5" fill="#0e6b8f">مقنن 5000 psi</text>
+
+  <!-- casing -->
+  <rect x="270" y="414" width="160" height="212" fill="none" stroke="#516a75" stroke-width="7"/>
+  <line x1="282" y1="418" x2="282" y2="622" stroke="#b7c8d0" stroke-width="2"/>
+  <line x1="418" y1="418" x2="418" y2="622" stroke="#b7c8d0" stroke-width="2"/>
+  <text x="350" y="608" text-anchor="middle" font-size="14" font-weight="700" fill="#3e5460">الكيسنج</text>
+
+  <!-- autovalve -->
+  <rect x="320" y="428" width="60" height="92" rx="8" fill="#dfe8ec" stroke="#0b4f6c" stroke-width="3"/>
+  <circle cx="350" cy="476" r="20" fill="#fff" stroke="#0b4f6c" stroke-width="3"/>
+  <line x1="350" y1="456" x2="350" y2="496" stroke="#0b4f6c" stroke-width="4"/>
+  <!-- handle -->
+  <path d="M320 442 L296 428" stroke="#8a6700" stroke-width="7" stroke-linecap="round"/>
+  <text x="350" y="544" text-anchor="middle" font-size="13" font-weight="700" fill="#0b4f6c">AutoValve</text>
+
+  <!-- flow arrows inside casing -->
+  <g fill="#0e6b8f">
+    <line x1="386" y1="528" x2="386" y2="566" stroke="#0e6b8f" stroke-width="4"/>
+    <polygon points="386,580 378,560 394,560"/>
+    <line x1="316" y1="528" x2="316" y2="566" stroke="#0e6b8f" stroke-width="4"/>
+    <polygon points="316,580 308,560 324,560"/>
+  </g>
+
+  <!-- callouts right -->
+  <g font-size="13.5" fill="#12232e">
+    <line x1="394" y1="144" x2="560" y2="132" stroke="#5b7c8d" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="128" font-weight="700">Crossover + Spacers</text>
+    <text x="568" y="148" font-size="12.5" fill="#3e5460">عزم ربط الوصلات: 15,000 ft-lb</text>
+    <text x="568" y="166" font-size="12.5" fill="#3e5460">(5,000 للمقاس 4-1/2″–5-1/2″)</text>
+
+    <line x1="414" y1="296" x2="560" y2="250" stroke="#8a6700" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="246" font-weight="700" fill="#8a6700">Circulator Assembly</text>
+    <text x="568" y="266" font-size="12.5" fill="#3e5460">الـCup Seal يعزل الحيز داخل الكيسنج</text>
+
+    <line x1="404" y1="366" x2="560" y2="320" stroke="#8a6700" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="316" font-weight="700" fill="#8a6700">Gage Ring</text>
+    <text x="568" y="336" font-size="12.5" fill="#3e5460">يوسّط المعدة داخل الكيسنج</text>
+
+    <line x1="380" y1="454" x2="560" y2="410" stroke="#0b4f6c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="406" font-weight="700" fill="#0b4f6c">AutoValve (Ball Valve)</text>
+    <text x="568" y="426" font-size="12.5" fill="#3e5460">يفتح عند دخوله الكيسنج</text>
+    <text x="568" y="444" font-size="12.5" fill="#3e5460">ويغلق تلقائيًا عند سحبه</text>
+
+    <line x1="380" y1="582" x2="560" y2="560" stroke="#0e6b8f" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="556" font-weight="700" fill="#0e6b8f">مسار التعبئة والتدوير</text>
+    <text x="568" y="576" font-size="12.5" fill="#3e5460">حد أقصى للتصرف: 5.5 / 12 / 20 BPM</text>
+    <text x="568" y="594" font-size="12.5" fill="#3e5460">حسب مقاس الأداة</text>
+  </g>
+</svg>

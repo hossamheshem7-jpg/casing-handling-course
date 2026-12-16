@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 560" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
+  <rect width="880" height="560" rx="18" fill="#f5f8fa"/>
+  <text x="850" y="34" text-anchor="end" font-size="19" font-weight="800" fill="#0b4f6c">وضع التدوير الآمن — الـCup داخل الكيسنج والوزن على الـElevators</text>
+
+  <!-- ground / rotary floor -->
+  <rect x="70" y="246" width="420" height="26" rx="6" fill="#c9dce6" stroke="#9fb9c6" stroke-width="2"/>
+  <text x="96" y="264" font-size="12.5" fill="#3e5460">أرضية الحفر / Rotary</text>
+
+  <!-- wellbore -->
+  <rect x="218" y="272" width="124" height="250" fill="#eef4f7" stroke="#b9cdd8" stroke-width="2"/>
+  <!-- casing string -->
+  <rect x="238" y="120" width="84" height="402" fill="#dfe8ec" stroke="#516a75" stroke-width="5"/>
+  <line x1="252" y1="126" x2="252" y2="518" stroke="#b7c8d0" stroke-width="2"/>
+  <line x1="308" y1="126" x2="308" y2="518" stroke="#b7c8d0" stroke-width="2"/>
+  <!-- fluid inside casing -->
+  <rect x="243" y="296" width="74" height="222" fill="#7fc4e4" fill-opacity=".45"/>
+  <text x="280" y="440" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b4f6c">سائل</text>
+
+  <!-- elevators -->
+  <g>
+    <rect x="216" y="122" width="128" height="34" rx="8" fill="#0b4f6c"/>
+    <text x="280" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">Elevators</text>
+  </g>
+  <!-- bail lines up -->
+  <line x1="250" y1="122" x2="250" y2="74" stroke="#0b4f6c" stroke-width="3" stroke-dasharray="5 4"/>
+  <line x1="310" y1="122" x2="310" y2="74" stroke="#0b4f6c" stroke-width="3" stroke-dasharray="5 4"/>
+  <text x="280" y="66" text-anchor="middle" font-size="12.5" fill="#0b4f6c">للـTop Drive / الـHook</text>
+
+  <!-- circulator inside casing top -->
+  <rect x="250" y="172" width="60" height="38" rx="6" fill="#e0a800" stroke="#8a6700" stroke-width="2.5"/>
+  <path d="M246 210 L314 210 L302 232 L258 232 Z" fill="#ffd75e" stroke="#8a6700" stroke-width="2.5"/>
+  <line x1="254" y1="156" x2="254" y2="172" stroke="#8a6700" stroke-width="2"/>
+  <line x1="306" y1="156" x2="306" y2="172" stroke="#8a6700" stroke-width="2"/>
+
+  <!-- depth bracket ~2 ft -->
+  <path d="M200 120 L184 120 L184 220 L200 220" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="176" y="176" text-anchor="end" font-size="13" font-weight="700" fill="#c0392b">≈ 2 ft</text>
+
+  <!-- hose and autovalve -->
+  <path d="M270 210 C 268 250, 286 252, 286 282" fill="none" stroke="#0e6b8f" stroke-width="5" stroke-linecap="round"/>
+  <rect x="272" y="284" width="28" height="44" rx="6" fill="#fff" stroke="#0b4f6c" stroke-width="2.5"/>
+  <circle cx="286" cy="306" r="9" fill="none" stroke="#0b4f6c" stroke-width="2.5"/>
+
+  <!-- flow arrows -->
+  <g fill="#0e6b8f">
+    <line x1="280" y1="342" x2="280" y2="382" stroke="#0e6b8f" stroke-width="4"/>
+    <polygon points="280,396 272,376 288,376"/>
+  </g>
+
+  <!-- callouts -->
+  <g font-size="13.5" fill="#12232e">
+    <line x1="350" y1="196" x2="560" y2="112" stroke="#8a6700" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="108" font-weight="700" fill="#8a6700">Circulator + Cup Seal</text>
+    <text x="568" y="128" font-size="12.5" fill="#3e5460">الـCup على عمق ~2 ft داخل الكيسنج</text>
+    <text x="568" y="146" font-size="12.5" fill="#3e5460">والكيسنج مملوء بالكامل قبل البدء</text>
+
+    <line x1="344" y1="138" x2="560" y2="192" stroke="#0b4f6c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="188" font-weight="700" fill="#0b4f6c">الـElevators تحمل وزن العمود</text>
+    <text x="568" y="208" font-size="12.5" fill="#3e5460">ممنوع تثبيت الـRotary Slips أثناء التدوير</text>
+
+    <line x1="322" y1="306" x2="560" y2="272" stroke="#0e6b8f" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="268" font-weight="700" fill="#0e6b8f">AutoValve + Hose</text>
+    <text x="568" y="288" font-size="12.5" fill="#3e5460">افتح الـStandpipe للتفريغ ثم اقفل للتحقق</text>
+    <text x="568" y="306" font-size="12.5" fill="#3e5460">لا تسحب الـCirculator قبل وصول الضغط للصفر</text>
+
+    <line x1="280" y1="514" x2="560" y2="400" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="396" font-weight="700" fill="#c0392b">الضغط داخل الحدود المسموحة</text>
+    <text x="568" y="416" font-size="12.5" fill="#3e5460">راجع جدول Max Circulating Pressure</text>
+    <text x="568" y="434" font-size="12.5" fill="#3e5460">حسب المقاس وطول الـSpacer ونوع الريج</text>
+  </g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
+  <rect width="920" height="500" rx="18" fill="#f5f8fa"/>
+  <text x="890" y="36" text-anchor="end" font-size="20" font-weight="800" fill="#0b4f6c">آلية العض الذاتي للـSlips داخل الـMaster Bushing</text>
+
+  <!-- rotary table -->
+  <rect x="90" y="130" width="740" height="240" rx="16" fill="#e3edf2" stroke="#b9cdd8" stroke-width="2"/>
+  <text x="120" y="355" font-size="13" fill="#3e5460">Rotary Table</text>
+
+  <!-- bowl walls -->
+  <polygon points="170,140 270,140 350,340 250,340" fill="#9fb9c6" stroke="#5b7c8d" stroke-width="2"/>
+  <polygon points="750,140 650,140 570,340 670,340" fill="#9fb9c6" stroke="#5b7c8d" stroke-width="2"/>
+  <!-- inner taper highlights -->
+  <line x1="270" y1="140" x2="350" y2="340" stroke="#0b4f6c" stroke-width="4"/>
+  <line x1="650" y1="140" x2="570" y2="340" stroke="#0b4f6c" stroke-width="4"/>
+
+  <!-- pipe -->
+  <rect x="408" y="58" width="104" height="330" fill="#dfe8ec" stroke="#516a75" stroke-width="3"/>
+  <line x1="430" y1="62" x2="430" y2="384" stroke="#b7c8d0" stroke-width="2"/>
+  <line x1="486" y1="62" x2="486" y2="384" stroke="#b7c8d0" stroke-width="2"/>
+
+  <!-- slips -->
+  <polygon points="270,150 408,150 408,330 350,330" fill="#e0a800" fill-opacity=".85" stroke="#8a6700" stroke-width="2.5"/>
+  <polygon points="650,150 512,150 512,330 570,330" fill="#e0a800" fill-opacity=".85" stroke="#8a6700" stroke-width="2.5"/>
+  <!-- insert teeth on pipe side -->
+  <g stroke="#5b4300" stroke-width="2">
+    <line x1="408" y1="175" x2="392" y2="185"/><line x1="408" y1="200" x2="392" y2="210"/>
+    <line x1="408" y1="225" x2="392" y2="235"/><line x1="408" y1="250" x2="392" y2="260"/>
+    <line x1="408" y1="275" x2="392" y2="285"/><line x1="408" y1="300" x2="392" y2="310"/>
+    <line x1="512" y1="175" x2="528" y2="185"/><line x1="512" y1="200" x2="528" y2="210"/>
+    <line x1="512" y1="225" x2="528" y2="235"/><line x1="512" y1="250" x2="528" y2="260"/>
+    <line x1="512" y1="275" x2="528" y2="285"/><line x1="512" y1="300" x2="528" y2="310"/>
+  </g>
+
+  <!-- handles -->
+  <path d="M330 152 L300 92" stroke="#8a6700" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="297" cy="88" r="10" fill="#8a6700"/>
+  <path d="M590 152 L620 92" stroke="#8a6700" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="623" cy="88" r="10" fill="#8a6700"/>
+
+  <!-- weight arrow -->
+  <g>
+    <line x1="460" y1="70" x2="460" y2="150" stroke="#c0392b" stroke-width="6"/>
+    <polygon points="460,170 445,144 475,144" fill="#c0392b"/>
+  </g>
+  <text x="556" y="112" text-anchor="end" font-size="14.5" font-weight="700" fill="#c0392b">وزن العمود لأسفل</text>
+
+  <!-- inward arrows -->
+  <g>
+    <line x1="302" y1="222" x2="366" y2="222" stroke="#c0392b" stroke-width="5"/>
+    <polygon points="384,222 360,210 360,234" fill="#c0392b"/>
+    <line x1="618" y1="222" x2="554" y2="222" stroke="#c0392b" stroke-width="5"/>
+    <polygon points="536,222 560,210 560,234" fill="#c0392b"/>
+  </g>
+  <text x="460" y="214" text-anchor="middle" font-size="13.5" font-weight="700" fill="#c0392b">ضغط للداخل</text>
+
+  <!-- labels -->
+  <g font-size="13.5" fill="#12232e">
+    <line x1="460" y1="400" x2="460" y2="440" stroke="#516a75" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="460" y="460" text-anchor="middle" font-weight="700">الأنبوب / الكيسنج</text>
+
+    <line x1="310" y1="300" x2="190" y2="420" stroke="#8a6700" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="185" y="438" text-anchor="middle" font-weight="700" fill="#8a6700">الـSlip (مخروط خارجي)</text>
+
+    <line x1="250" y1="170" x2="150" y2="122" stroke="#0b4f6c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="148" y="112" text-anchor="middle" font-weight="700" fill="#0b4f6c">Master Bushing / Bowl</text>
+
+    <line x1="700" y1="300" x2="780" y2="420" stroke="#3e5460" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="782" y="438" text-anchor="middle" font-weight="700" fill="#3e5460">السطح المخروطي</text>
+
+    <text x="742" y="86" text-anchor="middle" font-weight="700" fill="#8a6700">المقبض</text>
+    <line x1="705" y1="90" x2="632" y2="94" stroke="#8a6700" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </g>
+  <text x="460" y="490" text-anchor="middle" font-size="12.5" fill="#3e5460">كل ما الوزن يزيد → الـSlips تنزل أعمق في المخروط → ضغط للداخل وعضة أقوى على الأنبوب.</text>
+</svg>

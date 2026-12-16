@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 580" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
+  <rect width="860" height="580" rx="18" fill="#f5f8fa"/>
+  <text x="830" y="34" text-anchor="end" font-size="19" font-weight="800" fill="#0b4f6c">خريطة مناطق الخطر حول الراوتر (منظر علوي مبسّط)</text>
+
+  <!-- zones centered at (330, 310) -->
+  <circle cx="330" cy="310" r="236" fill="#e3f4ea" stroke="#1e8e5a" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="330" cy="310" r="168" fill="#fff3cd" stroke="#e0a800" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <circle cx="330" cy="310" r="108" fill="#f9d7d2" stroke="#c0392b" stroke-width="2.5"/>
+  <circle cx="330" cy="310" r="56" fill="#c0392b" fill-opacity=".85"/>
+  <circle cx="330" cy="310" r="22" fill="#fff" stroke="#7a1f15" stroke-width="3"/>
+  <text x="330" y="316" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b">أنبوب</text>
+
+  <!-- labels inside zones -->
+  <text x="330" y="238" text-anchor="middle" font-size="12.5" font-weight="800" fill="#7a1f15">الراوتر / الـSlips / Spider</text>
+  <text x="330" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8a6700">منطقة عمل الطاقم المصرح له</text>
+  <text x="330" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e8e5a">منطقة آمنة — خالية من العوائق</text>
+
+  <!-- driller cabin -->
+  <rect x="596" y="496" width="196" height="54" rx="10" fill="#0b4f6c"/>
+  <text x="694" y="528" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Driller — رؤية واضحة</text>
+
+  <!-- legend / rules -->
+  <g font-size="13.5" fill="#12232e">
+    <rect x="596" y="76" width="238" height="220" rx="14" fill="#fff" stroke="#dbe5ea" stroke-width="2"/>
+    <text x="814" y="104" text-anchor="end" font-size="14.5" font-weight="800" fill="#0b4f6c">قواعد غير قابلة للتفاوض</text>
+    <text x="814" y="134" text-anchor="end">✗ ممنوع الوقوف تحت الوزن المعلّق</text>
+    <text x="814" y="160" text-anchor="end">✗ ممنوع اليد داخل نقاط الضغط</text>
+    <text x="814" y="186" text-anchor="end">✗ ممنوع تثبيت الـSlips أثناء التدوير</text>
+    <text x="814" y="212" text-anchor="end">✗ ممنوع سحب الـValve تحت الضغط</text>
+    <text x="814" y="238" text-anchor="end">✗ أوقف العمل عند أي حركة جانبية</text>
+    <text x="814" y="264" text-anchor="end">✓ الـWeight على الـElevators</text>
+    <text x="814" y="286" text-anchor="end">✓ الطاقم بعيد قبل بدء الضخ</text>
+  </g>
+
+  <g font-size="13" fill="#3e5460">
+    <rect x="24" y="474" width="420" height="84" rx="12" fill="#fff" stroke="#dbe5ea" stroke-width="2"/>
+    <text x="428" y="500" text-anchor="end" font-weight="700" fill="#0b4f6c">قبل أي تشغيل اسأل:</text>
+    <text x="428" y="522" text-anchor="end">هل الكيسنج مملوء؟ هل الضغط صفر قبل السحب؟ هل الرؤية واضحة؟</text>
+    <text x="428" y="544" text-anchor="end">هل الطاقم خارج منطقة الخطر؟ هل المقاس والضغط داخل الحدود؟</text>
+  </g>
+</svg>

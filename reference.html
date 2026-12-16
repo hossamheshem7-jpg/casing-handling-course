@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المرجع — معدات إنزال الكيسنج | أكاديمية معدات الكيسنج</title>
+<meta name="description" content="مرجع معدات إنزال الكيسنج: حدود AutoFill وضغط التدوير، Spaceout، سعة الكيسنج، معادلات المضخة، عزم الربط، فترات الفحص، FMS 350-ton، الاسبيدر التقليدي، أعطال سريعة، وتحويلات الوحدات.">
+<meta name="theme-color" content="#0b4f6c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b4f6c'/><text x='50' y='70' font-size='46' text-anchor='middle' fill='%23ffd75e' font-family='Arial' font-weight='bold'>CH</text></svg>">
+</head>
+<body data-page="reference" data-total="15">
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="الصفحة الرئيسية">
+      <span class="brand-mark" aria-hidden="true">CH</span>
+      <span><span class="b-title">أكاديمية معدات الكيسنج</span><small>Casing & Handling Equipment — من الراوتر للبئر</small></span>
+    </a>
+    <nav class="nav-links" id="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html" data-nav="home">الرئيسية</a>
+      <a href="roadmap.html" data-nav="roadmap">خريطة المسار</a>
+      <a href="guide.html" data-nav="guide">دليل المعدات</a>
+      <a href="reference.html" data-nav="reference" class="active">المرجع</a>
+      <a href="exam.html" data-nav="exam">الاختبار النهائي</a>
+      <a href="resources.html" data-nav="resources">المصادر</a>
+    </nav>
+    <div class="header-progress" title="تقدمك في المسار">
+      <div class="progress-top"><span>تقدمك</span><span data-progress-text>0%</span></div>
+      <div class="progress-track"><div class="progress-fill" data-progress-fill></div></div>
+    </div>
+    <button class="menu-btn" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+<main id="main">
+
+<section class="module-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> · <a href="guide.html">دليل المعدات</a> · المرجع</div>
+    <h1>المرجع الرقمي لمعدات إنزال الكيسنج</h1>
+    <p class="sub">حدود AutoFill وضغط التدوير، جدول Spaceout، سعة الكيسنج ومعادلات المضخة، عزم الربط وفترات الفحص، مواصفات FMS 350-ton، الاسبيدر التقليدي، جدول أعطال سريع، حالات واقعية، وتحويلات الوحدات.</p>
+    <div class="meta">
+      <span>مرجع تدريبي</span>
+      <span>15 وحدات مرتبطة</span>
+      <span>يُحدَّث مع إصدارات المصنع</span>
+    </div>
+  </div>
+</section>
+
+<div class="container ref-wrap">
+  <div class="callout warn">
+    <b>اقرأ هذا قبل أي رقم</b>
+    <p>هذه الصفحة مادة تدريبية. القيم مختارة من أدلة المصنعين (DrawWorks AutoFill، McCoy FMS 350-ton، JSPM SD Slips، BJ Tubular، Mud King). قد تختلف الإصدارات والمقاسات بين المصنعين. قبل أي استخدام تشغيلي، تحقق من دليل المصنع الحالي، شهادة المعدة، وإجراء الشركة المعتمد. لا تستخدم هذه الصفحة بديلًا عن المشرف أو المهندس المسؤول.</p>
+  </div>
+
+  <nav class="ref-nav" aria-label="محتويات المرجع">
+    <a href="#limits">حدود AutoFill</a>
+    <a href="#pressure">ضغط التدوير</a>
+    <a href="#spaceout">Spaceout</a>
+    <a href="#capacity">سعة الكيسنج</a>
+    <a href="#torque">عزم الربط والفحص</a>
+    <a href="#fms">الـFMS</a>
+    <a href="#spider">الاسبيدر</a>
+    <a href="#faults">أعطال سريعة</a>
+    <a href="#incidents">حالات واقعية</a>
+    <a href="#units">الحسابات والتحويلات</a>
+    <a href="#glossary">المصطلحات</a>
+  </nav>
+
+  <p class="table-hint">📱 على الجوال: اسحب الجداول أفقيًا لرؤية بقية الأعمدة.</p>
+
+  <section class="ref-section" id="limits">
+    <h2>1. حدود تشغيل AutoFill الأساسية</h2>
+    <p>نظام DrawWorks AutoFill مصمم ليعمل داخل حدود واضحة. تجاوز أي حد منها لا يعني «عطلًا» — يعني فشلًا محتملًا في الـSpacer أو الخرطوم.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>مقاس أداة AutoFill</th><th>أقصى حرارة</th><th>أقصى تصرف عبر الـAutoValve (BPM)</th></tr></thead>
+    <tbody><tr><td>4-1/2" – 5-1/2"</td><td>200 °F</td><td>5.5</td></tr><tr><td>7" و 7-5/8"</td><td>200 °F</td><td>12</td></tr><tr><td>8-5/8" – 20"</td><td>200 °F</td><td>20</td></tr></tbody>
+  </table></div><p class="table-note">من Table 1 وTable 2 في دليل DrawWorks AutoFill. الـFlexHose مقنّن 5000 psi وينفجر تحت هذا الضغط — لا تتجاوز تصنيف الخرطوم.</p>
+    <div class="callout info">
+      <b>أضعف حلقة</b>
+      <p>الـFlexHose مقنّن <bdi>5000 psi</bdi> وقد ينفجر عند ضغط أقل منه. ممنوع تشغيل المضخة والـAutoValve خارج الكيسنج أو في وضع الإغلاق، وممنوع سحب الـAutoValve والمضخة شغالة.</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="pressure">
+    <h2>2. أقصى ضغط تدوير وطول الـSpacer</h2>
+    <p>الضغط داخل الكيسنج يعمل قوة دفع لأعلى قد تقترب من <bdi>250,000 lb</bdi>. الجداول التالية تحدد أقصى ضغط آمن حسب مقاس الأداة وطول الـSpacer ونوع الريج.</p>
+    <h3>Top Drive — Table 8</h3>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>مقاس الأداة</th><th>Spacer 10 ft</th><th>Spacer 9 ft</th><th>Spacer 8 ft</th><th>أقل من 7 ft</th></tr></thead>
+    <tbody><tr><td>7"</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td></tr><tr><td>7-5/8"</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td></tr><tr><td>9-5/8"</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td></tr><tr><td>10-3/4"</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td></tr><tr><td>11-3/4"</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td><td>3000 psi</td></tr><tr><td>13-5/8"</td><td>2000 psi</td><td>2750 psi</td><td>3000 psi</td><td>3000 psi</td></tr><tr><td>16"</td><td>1500 psi</td><td>1750 psi</td><td>2000 psi</td><td>2000 psi</td></tr><tr><td>18"</td><td>1000 psi</td><td>1000 psi</td><td>1000 psi</td><td>1000 psi</td></tr><tr><td>20"</td><td>1000 psi</td><td>1000 psi</td><td>1000 psi</td><td>1000 psi</td></tr></tbody>
+  </table></div><p class="table-note">Table 8 — Maximum Circulating Pressures and Pressure Rating with Spacer Joints (Top Drive). أقصى طول Spacer ‏10 ft تحت أي ظرف.</p>
+    <h3>Hook (Rotary Rig) — Table 9</h3>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>مقاس الأداة</th><th>Spacer 10 ft</th><th>Spacer 9 ft</th><th>Spacer 8 ft</th><th>أقل من 7 ft</th></tr></thead>
+    <tbody><tr><td>7" – 11-3/4"</td><td>1500 psi</td><td>1500 psi</td><td>1500 psi</td><td>1500 psi</td></tr><tr><td>13-5/8"</td><td>1000 psi</td><td>1375 psi</td><td>1500 psi</td><td>1500 psi</td></tr><tr><td>16"</td><td>750 psi</td><td>875 psi</td><td>1000 psi</td><td>1000 psi</td></tr><tr><td>18" – 20"</td><td>500 psi</td><td>500 psi</td><td>500 psi</td><td>500 psi</td></tr></tbody>
+  </table></div><p class="table-note">Table 9 — الريجات التقليدية (Hook): الضغط = نصف قيم الـTop Drive. لو إجمالي الـSpacer تعدّى 10 ft: 1000 psi لـ13-3/8" وأصغر، و500 psi لـ16"–20".</p>
+    <div class="callout warn">
+      <b>ممنوع تثبيت الـSlips أثناء التدوير</b>
+      <p>الـElevators لازم تحمل وزن الكيسنج والـSlips متشالة. قوى الانبعاج تصبح حرجة جدًا لو الكيسنج والـTraveling Block مش على استقامة واحدة. وطول الـSpacer لا يتجاوز <bdi>10 ft</bdi> تحت أي ظرف.</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="spaceout">
+    <h2>3. حساب الـSpacer وجدول Spaceout</h2>
+    <div class="formula">F = A − B − C − D − E</div>
+    <p>حيث <b>A</b> طول الـBails، <b>B</b> المسافة من تعليق الـBails لأسفل الـTop Drive/Hook، <b>C</b> طول الـCrossover (2 ft) أو الـHook Adaptor، <b>D</b> طول الأداة (3.5 ft)، <b>E</b> المسافة من أسفل الـCirculator لنقطة تعليق الـBails. مع الـSide Door Elevators: <b>B + C + F ≥ A</b>.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>الـBail Size</th><th>14 ft</th><th>16 ft</th><th>20 ft</th><th>22 ft</th><th>24 ft</th></tr></thead>
+    <tbody><tr><td>Tesco 4' (Top Drive)</td><td>2'</td><td>4'</td><td>6'</td><td>6' + 4'</td><td>6' + 4' + 2'</td></tr><tr><td>Varco 6' (Top Drive)</td><td>1-1/2'</td><td>2'</td><td>4'</td><td>6' + 2'</td><td>6' + 4'</td></tr><tr><td>National 7' (Top Drive)</td><td>1-1/2'</td><td>1-1/2'</td><td>3'</td><td>4' + 3'</td><td>6' + 3'</td></tr><tr><td>Canrig 7' (Top Drive)</td><td>1-1/2'</td><td>1-1/2'</td><td>3'</td><td>4' + 3'</td><td>6' + 3'</td></tr><tr><td>Hook 350–750 Ton (3')</td><td>3' + 1-1/2'</td><td>6' + 1-1/2'</td><td>6' + 4' + 1-1/2'</td><td>6' + 4' + 3'</td><td>6' + 5' + 4'</td></tr><tr><td>Hook 1000 Ton (4')</td><td>4'</td><td>6'</td><td>6' + 4'</td><td>6' + 4' + 2'</td><td>6' + 5' + 3'</td></tr></tbody>
+  </table></div><p class="table-note">Table 13 — AutoFill Spaceout (أعمدة 9' و12' غير قابلة للتطبيق في الجدول الأصلي). الـSpacers تُقاس بالخيوط شاملة 6" لكل طرف، فمثلًا 6 ft = 5 ft بين الكتفين. الـ1 ft Crossover بديل للـ2 ft في تجميعات الـTop Drive فقط.</p>
+    <div class="callout tip">
+      <b>ملاحظة الـCrossover القصير</b>
+      <p>الـ1 ft Crossover (بديل 2 ft) يشتغل فقط مع تجميعات الـTop Drive (وهو مش بديل عن الـSpacer نفسه). في تجميعات الـHook، لو أقصر Spacer مش بيطلّع الـCup برّه الكيسنج، يبقى الـCup جوه الكيسنج في التعبئة والتدوير معًا.</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="capacity">
+    <h2>4. سعة الكيسنج ومعادلات أشواط المضخة</h2>
+    <div class="formula">Barrels per foot = 0.0009714 × (ID in)²</div>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>مقاس الكيسنج OD</th><th>الوزن (lb/ft)</th><th>ID (in)</th><th>bbl/ft</th></tr></thead>
+    <tbody><tr><td>4-1/2"</td><td>9.50</td><td>4.090</td><td>0.0162</td></tr><tr><td>4-1/2"</td><td>15.10</td><td>3.826</td><td>0.0142</td></tr><tr><td>5-1/2"</td><td>15.50</td><td>4.950</td><td>0.0238</td></tr><tr><td>5-1/2"</td><td>20.00</td><td>4.778</td><td>0.0221</td></tr><tr><td>7"</td><td>26.00</td><td>6.276</td><td>0.0382</td></tr><tr><td>7"</td><td>38.00</td><td>5.920</td><td>0.0340</td></tr><tr><td>7-5/8"</td><td>33.70</td><td>6.765</td><td>0.0444</td></tr><tr><td>9-5/8"</td><td>36.00</td><td>8.921</td><td>0.0773</td></tr><tr><td>9-5/8"</td><td>53.50</td><td>8.535</td><td>0.0707</td></tr><tr><td>13-3/8"</td><td>54.50</td><td>12.615</td><td>0.1545</td></tr><tr><td>13-3/8"</td><td>85.00</td><td>12.159</td><td>0.1436</td></tr><tr><td>16"</td><td>84.00</td><td>15.010</td><td>0.2188</td></tr><tr><td>20"</td><td>94.00</td><td>19.124</td><td>0.3552</td></tr><tr><td>20"</td><td>133.00</td><td>18.730</td><td>0.3407</td></tr></tbody>
+  </table></div><p class="table-note">عيّنة تدريبية من Table 10 — Capacity of Casing. للقيم الكاملة ارجع لجدول الدليل أو احسب من الـID المعتمد: bbl/ft = 0.0009714 × ID².</p>
+    <h3>Equation 1 — لو سعة المضخة معروفة (bbl/stroke)</h3>
+    <div class="formula">Strokes = (bbl/ft × Joint Length) ÷ (bbl per stroke)</div>
+    <p><b>مثال الدليل:</b> كيسنج 7" وزن 38 lb/ft، طول الوصلة 42 ft، وكثافة السعة 0.0340 bbl/ft → الحجم = 0.0340 × 42 = 1.428 برميل. مضخة Double Acting Triplex (18" stroke، 6" bore، 2.5" rod، كفاءة 100%) سعتها 0.1916 bbl/stroke → 1.428 ÷ 0.1916 = <bdi>7.45 شوط</bdi>.</p>
+    <h3>Equation 2 — لو الـBore والـStroke فقط معروفين</h3>
+    <div class="formula">Single Acting: Strokes = (bbl/ft × L) ÷ (0.000219 × Stroke × Bore²)</div>
+    <div class="formula">Double Acting: Cycles = (bbl/ft × L) ÷ (0.000314 × Stroke × Bore²)</div>
+    <p><b>مثال الدليل:</b> نفس الكيسنج (0.0340 × 42 = 1.428 برميل)، مضخة 12" bore و8" stroke: Single Acting → 1.428 ÷ (0.000219 × 8 × 144) = 1.428 ÷ 0.2523 = <bdi>5.66 شوط</bdi>؛ Double Acting → 1.428 ÷ (0.000314 × 8 × 144) = 1.428 ÷ 0.3617 = <bdi>3.95 دورة</bdi>.</p>
+    <div class="callout info">
+      <b>مستوى السائل</b>
+      <p>يمكن إبقاء مستوى السائل نصف لوصلة إلى لوصلة تحت الـAutoValve لتبقى الأسطح الخارجية والـHose والـValve جافة — لكن قبل التدوير الكيسنج لازم يكون ممتلئًا بالكامل (الهواء المسموح 10–15 ft فقط أعلى العمود).</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="torque">
+    <h2>5. عزم ربط الوصلات وفترات الفحص</h2>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>الوصلة / البند</th><th>العزم</th><th>المصدر</th></tr></thead>
+    <tbody><tr><td>وصلات أداة AutoFill والـSpacers (7"–20")</td><td>15,000 ft-lb</td><td>AutoFill Manual — Making Up the Tool</td></tr><tr><td>وصلات أداة AutoFill (4-1/2"–5-1/2")</td><td>5,000 ft-lb</td><td>AutoFill Manual</td></tr><tr><td>Crossover Sub إلى الـTop Drive (في الموقع)</td><td>18,000 ft-lb</td><td>AutoFill Manual — Assembly at the Wellsite</td></tr><tr><td>وصلات الخرطوم (Hose Assembly)</td><td>1,500 ft-lb</td><td>AutoFill Manual — Assembly Instructions / Hose</td></tr><tr><td>المفتاح: العزم = الشد (lb) × طول مفتاح الربط (ft)</td><td>—</td><td>AutoFill Manual — Other Formulas</td></tr></tbody>
+  </table></div><p class="table-note">قيم الربط من دليل DrawWorks AutoFill. أي خيط تالف يُصلح فقط في ورشة معتمدة؛ وأي جزء معوج أو متشقق يخرج من الخدمة.</p>
+    <h3>فترات وحدود الفحص والاستبدال</h3>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>البند</th><th>التوقيت / الحد</th><th>ملاحظة</th></tr></thead>
+    <tbody><tr><td>NDE للوصلات المعدنية (Metal Connections)</td><td>خلال 30 يومًا، فورًا بعد أي حادث تحميل جانبي، ثم كل 360 يومًا على الأقل</td><td>مع فحص بصري للخيوط والأجزاء المعوجة</td></tr><tr><td>NDE لـHose End Fittings</td><td>خلال 30 يومًا، فورًا بعد أي حادث تحميل جانبي، ثم سنويًا</td><td>—</td></tr><tr><td>فحص الخرطوم</td><td>بصري: Fittings / Outer Covering / Inner Liner / Kink قبل كل عملية</td><td>أي Kink أو Braid ظاهر = استبعاد فوري</td></tr><tr><td>Gage Ring</td><td>الـOD داخل 0.032" من المقاس المحدد</td><td>تآكل خارج الحد = استبدال</td></tr><tr><td>Packer Cup</td><td>استبعاد عند التآكل الشديد / ظهور سلك التسليح / القطع / تآكل 10% من قطر السلك</td><td>—</td></tr><tr><td>O-Rings والسيلات</td><td>تُستبدل كلها عند كل فك وتجميع</td><td>تُشحّم قبل التركيب</td></tr><tr><td>الـHandle بعد التجميع</td><td>يسقط بحرية</td><td>لو مشقوق: ارجع بالـNose ربع لفة</td></tr><tr><td>الـSlips (دوري)</td><td>كل شهرين على الأقل</td><td>إنسيرتس، Back Cone، I-Beam، Hinge Pin</td></tr><tr><td>الـMaster Bushing</td><td>قياس قطر الطرف الصغير عند الفحص</td><td>استبدال عند تجاوز الحد</td></tr><tr><td>تغيير مقاس الكيسنج</td><td>Circulator + AutoValve</td><td>أقل من 15 دقيقة لشخص خبير (حسب الدليل)</td></tr></tbody>
+  </table></div><p class="table-note">فترات وحدود من دليل DrawWorks AutoFill ودليل JSPM للـSlips. لو فيه إجراء مشغل/مصنع أشد، التزم بالأشد.</p>
+  </section>
+
+  <section class="ref-section" id="fms">
+    <h2>6. McCoy FMS 350-ton — المواصفات والعزم والحمل</h2>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>البند</th><th>القيمة</th></tr></thead>
+    <tbody><tr><td>أقصى حمل شد (Maximum Tension Rating)</td><td>350 طن (317 tonne)</td></tr><tr><td>أقصى ضغط تشغيل</td><td>2000 psi (138 bar)</td></tr><tr><td>التصرف المطلوب</td><td>34 gpm (128 LPM)</td></tr><tr><td>زمن دورة الأسطوانات</td><td>6 ثوانٍ</td></tr><tr><td>وزن المعدة فقط</td><td>2900 lb (1315 kg)</td></tr><tr><td>الوزن مع الـCarriers والـGuide Plates</td><td>3050–3700 lb (1383–1678 kg)</td></tr><tr><td>مدى العض</td><td>2-3/8" – 13-5/8"</td></tr><tr><td>الراوتر</td><td>27-1/2" API — و37-1/2" (National / Emeco) بإضافة Adapter Ring</td></tr></tbody>
+  </table></div><p class="table-note">من نشرة McCoy FMS 350-ton. حمّل دائمًا جدول الـCarriers وجدول العزم حسب مقاس الأنبوب.</p>
+    <h3>العزم وحمل الـCarriers حسب المقاس</h3>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>مقاس الأنبوب (in)</th><th>أقصى عزم Backup (ft-lb) عند 2000 psi</th><th>حمل الـCarrier الأقصى (طن)</th></tr></thead>
+    <tbody><tr><td>13.625 – 7.625</td><td>50,000</td><td>350 (317 tonne) — حتى 6.000"</td></tr><tr><td>7.563 – 7.000</td><td>38,000</td><td>350 (317 tonne) — حتى 6.000"</td></tr><tr><td>6.938 – 5.500</td><td>30,000</td><td>240 (218 tonne) — من 6.000" إلى 4.500" (5.500–4.500)</td></tr><tr><td>5.438 – 4.500</td><td>22,000</td><td>240 (218 tonne)</td></tr><tr><td>4.438 – 3.500</td><td>14,000</td><td>100 (91 tonne) — من 3.500" إلى 2.375"</td></tr><tr><td>3.438 – 2.375</td><td>3,000</td><td>100 (91 tonne)</td></tr></tbody>
+  </table></div><p class="table-note">جدولا العزم وحمل الـCarriers منفصلان: العزم يحدده الـSlip الماسك للأنبوب وليس حدود المعدة نفسها، وحمل الـCarrier يعتمد على المقاس. راجع الجدولين معًا عند التخطيط.</p>
+  </section>
+
+  <section class="ref-section" id="spider">
+    <h2>7. الاسبيدر التقليدي — Hinged Casing Spider</h2>
+    <p>الاسبيدر التقليدي جسم مفصلي بيقعد في الـBowl، وبيعض بوزن العمود نفسه (Self-Tightening) بفكوك UC داخل مخروط. أهم قاعدة: تطابق المقاس والـTaper بين الفكوك والـBowl، وحمل العمود داخل تصنيف المعدة.</p>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>البند</th><th>ما ذكره كتالوج Mud King</th></tr></thead>
+    <tbody><tr><td>الطراز</td><td>Hinged Casing Spider 200 Ton</td></tr><tr><td>رقم القطعة</td><td>J-7704-A-79</td></tr><tr><td>المقاس</td><td>13-3/8"</td></tr><tr><td>أقصى حمل</td><td>200 طن</td></tr><tr><td>مدى المقاسات</td><td>8-5/8" – 13-3/8" باستخدام Insert Bowls مختزلة</td></tr><tr><td>الفكوك</td><td>UC-3 Slips — 3° للمقاسات الكبيرة، و4° لـ8-5/8" وأصغر</td></tr><tr><td>Casing Slips CMSXL</td><td>6-5/8" – 30" (فكوك/مجموعة Slips للكيسنج)</td></tr><tr><td>Tubing Spider (Cavins C / CHD)</td><td>حتى 125 طن — 1.315" – 5-1/2"</td></tr><tr><td>TS 100 Style Tubing Spider</td><td>100 طن — 1.66" – 3.5"</td></tr></tbody>
+  </table></div><p class="table-note">من كتالوج Mud King Handling Tools. صفحات الكتالوج المتاحة كانت معظمها صورًا، لذلك اقتصرنا على الأرقام والأسماء التي أمكن قراءتها بثقة. راجع الكتالوج الأصلي وشهادة المعدة قبل أي استخدام.</p>
+    <div class="callout warn">
+      <b>قاعدة الـTaper</b>
+      <p>لازم الـTaper بتاع الفكوك يطابق الـTaper بتاع الـBowl: <bdi>3°</bdi> للمقاسات الكبيرة و<bdi>4°</bdi> لـ8-5/8" وأصغر. خلط 3° مع 4° معناه عضة غير منتظمة وخطر انزلاق. راجع S1 وS2 للتفاصيل.</p>
+    </div>
+  </section>
+
+  <section class="ref-section" id="faults">
+    <h2>8. جدول أعطال سريع</h2>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>العَرَض</th><th>السبب المحتمل</th><th>الإجراء الفوري</th></tr></thead>
+    <tbody><tr><td>ضغط المضخة يرتفع فجأة والتدوير يتوقف</td><td>الـAutoValve مقفول أو خط مسدود أو سدادة</td><td>أوقف المضخة، افحص المسار، ممنوع سحب الأداة تحت الضغط</td></tr><tr><td>الضغط مش راجع للصفر بعد التدوير</td><td>هواء محبوس أو ضغط متبقي</td><td>افتح Standpipe وانتظر، اقفل وافحص ثم افتح حتى الصفر</td></tr><tr><td>الـHose ينتفخ أو ينفجر</td><td>ضخ والـAutoValve مقفول/خارجه، تصرف زائد، تآكل، أو Kink</td><td>أوقف المضخة، استبعد الخرطوم، لا تعيد التشغيل قبل الفحص</td></tr><tr><td>الـCup Seal يتلف عند الإدخال</td><td>عدم توسيط أو Gage Ring غير مناسب</td><td>Special Gage Ring للمقاس والوزن وتأكيد المحاذاة</td></tr><tr><td>الكيسنج يتحرك لأعلى أثناء التدوير</td><td>قوة دفع لأعلى / ضغط أعلى من الجدول / Spacer طويل</td><td>الوزن على الـElevators، الضغط داخل Table 8/9، Spacer ≤ 10 ft</td></tr><tr><td>الـHandle مش بيسقط بحرية</td><td>الـNose مشدود زيادة أو الـArms بتحتك</td><td>ارجع بالـNose ربع لفة وأعد شد الـSetscrews</td></tr><tr><td>الأنبوب ينزلق في الـSlips أو الـFMS</td><td>إنسيرتس متآكلة، مقاس غلط، سطح متسخ</td><td>أنزل الحمل على الـElevators، استبدل الطقم كامل، طابق المقاس</td></tr><tr><td>الـFMS لا يفتح أو يغلق / دورة بطيئة</td><td>ضغط أو تصرف أقل من 2000 psi / 34 gpm أو خط مسدود</td><td>أوقف التشغيل وافحص الضغط والتصرف والخطوط والهواء</td></tr><tr><td>الـCarrier غير ثابت</td><td>Spring Latch تالف</td><td>استبعد المعدة واستبدل الـLatch</td></tr><tr><td>الـSlips تفقد العضة بسبب تآكل سريع</td><td>سطح الـMaster Bushing متآكل أو حبيبات صلبة</td><td>نظّف السطح واقِس الطرف الصغير واستبدل الـMaster Bushing عند الحد</td></tr></tbody>
+  </table></div><p class="table-note">قبل أي فحص: أوقف العمل واعزل الطاقة وأفرغ الضغط. راجع وحدات F6 وM3 وS2 للتفاصيل والحالات الواقعية.</p>
+  </section>
+
+  <section class="ref-section" id="incidents">
+    <h2>9. حالات واقعية من أدلة المصنعين</h2>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>الحالة</th><th>اللي حصل</th><th>الدرس المستفاد</th></tr></thead>
+    <tbody><tr><td>AutoValve Handle على Floater في بحر عالي</td><td>كاميرا ثابتة حجبت قمة الكيسنج/الأداة؛ الـGage Ring نزل على قمة الكيسنج والـHose انثنى بشدة → فشل الـHandle</td><td>رؤية واضحة ومتحركة + إيقاف فوري عند أي حركة جانبية</td></tr><tr><td>تآكل شديد في الـGage Rings</td><td>اكتُشف أثناء تعديل مخزون عملاء؛ المصنع لا يصلح أو يعدّل مكوّنًا لا يطابق المواصفات</td><td>قياس الـOD (0.032") واستبدال الـGage Ring عند التآكل</td></tr><tr><td>انحشار الخرطوم تحت الـElevators</td><td>خراطيم اتخنقت بين الـElevators والكيسنج وأجزاء انكسرت تحت الـCirculator ووقعت على الأرضية أو في البئر</td><td>فحص مستمر وNDE ومنع التحميل الجانبي</td></tr><tr><td>انفصال البطانة الداخلية للخرطوم</td><td>تصرف أعلى من تصنيف الأداة → البطانة والـBraid اتفككوا وسدوا الـAutoValve → انفجار الخرطوم/سقوطه</td><td>التزم بجدول التصرف 5.5 / 12 / 20 BPM وافحص الـLiner</td></tr><tr><td>كسر Pin الـPush Plate Sub</td><td>استخدام الـPush Plate في طرق الكيسنج لتحت</td><td>الـPush Plate كتف كاذب فقط — ممنوع الطرق</td></tr><tr><td>الـSlips الملحومة في الميدان</td><td>اللحام الميداني يسبب شروخًا وهشاشة في الفولاذ السبائكي</td><td>اللحام فقط في ورشة معتمدة وبقطع أصلية</td></tr></tbody>
+  </table></div><p class="table-note">حوادث وملاحظات مذكورة في أدلة DrawWorks AutoFill وJSPM وMcCoy. راجع F6 وS3 للتفاصيل.</p>
+  </section>
+
+  <section class="ref-section" id="units">
+    <h2>10. الحسابات والتحويلات</h2>
+    
+    <div class="formula">bbl/ft = 0.0009714 × (ID in)²</div>
+    <div class="formula">Strokes = (bbl/ft × Joint Length ft) ÷ (bbl/stroke)</div>
+    <div class="formula">Strokes (single acting) = (bbl/ft × L) ÷ (0.000219 × Stroke × Bore²)</div>
+    <div class="formula">Cycles (double acting) = (bbl/ft × L) ÷ (0.000314 × Stroke × Bore²)</div>
+    <div class="formula">F = A − B − C − D − E &nbsp;(Slip Type) &nbsp;·&nbsp; B + C + F ≥ A &nbsp;(Side Door) &nbsp;·&nbsp; F ≤ 10 ft</div>
+    <h3>تحويلات وحدات سريعة</h3>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>من</th><th>إلى</th><th>اضرب في</th></tr></thead>
+    <tbody><tr><td>psi</td><td>bar</td><td>0.06895</td></tr><tr><td>bar</td><td>psi</td><td>14.504</td></tr><tr><td>bbl</td><td>جالون أمريكي</td><td>42</td></tr><tr><td>bbl</td><td>لتر</td><td>158.987</td></tr><tr><td>BPM</td><td>LPM (لتر/دقيقة)</td><td>158.987</td></tr><tr><td>ft</td><td>متر</td><td>0.3048</td></tr><tr><td>in</td><td>مم</td><td>25.4</td></tr><tr><td>ft-lb</td><td>N·m</td><td>1.3558</td></tr><tr><td>lb</td><td>kg</td><td>0.4536</td></tr><tr><td>ton (US)</td><td>tonne</td><td>0.9072</td></tr></tbody>
+  </table></div>
+    <p class="muted">معادلات الدليل مكتوبة بوحدات الحقل (bbl، ft، in، psi، ft-lb). حوّل الوحدات أولًا ثم احسب، ولا تخلط وحدتين في نفس المعادلة.</p>
+  </section>
+
+  <section class="ref-section" id="glossary">
+    <h2>11. مصطلحات سريعة</h2>
+    <div class="table-scroll"><table class="ref-table">
+    <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+    <tbody><tr><td>Rotary Table</td><td>الطاولة الدوارة في أرضية الحفر</td></tr><tr><td>Master Bushing</td><td>الجلبة الرئيسية المخروطية في الراوتر</td></tr><tr><td>Insert Bowl / Casing Bushing</td><td>جلبة وسيطة بين الـMaster Bushing والـSlips لمقاس معين</td></tr><tr><td>Slips</td><td>أداة مخروطية تمسك الأنبوب بالعض الذاتي</td></tr><tr><td>Back Cone</td><td>السطح المخروطي الخارجي للـSlips الملامس للـMaster Bushing</td></tr><tr><td>Inserts / Dies</td><td>أسنان العض في الـSlips</td></tr><tr><td>Flush Mounted Spider (FMS)</td><td>سبايدر هيدروليكي مسطّح داخل الراوتر يمسك الوزن ويردّ عزم الـBackup</td></tr><tr><td>Casing Spider (Hinged)</td><td>سبايدر كيسنج مفصلي يدوي يمسك الوزن بفكوك UC داخل الـBowl</td></tr><tr><td>UC Slips</td><td>فكوك الاسبيدر التقليدي — 3° للمقاسات الكبيرة و4° لـ8-5/8" وأصغر</td></tr><tr><td>Bowl / Insert Bowl</td><td>السطح المخروطي اللي يستقبل فكوك الاسبيدر ويخلق العضة</td></tr><tr><td>Taper</td><td>زاوية ميل سطح الفكوك والـBowl — لازم تتطابق (3° أو 4°)</td></tr><tr><td>Insert Carrier</td><td>حامل الإنسيرتس القابل للاستبدال في الـFMS</td></tr><tr><td>Wear Guide</td><td>موجّه تآكل في الـFMS يضبط العضة حسب مقاس الكيسنج</td></tr><tr><td>Spring Latch</td><td>قفل زنبركي يثبّت الـCarrier في الـFMS</td></tr><tr><td>Elevators</td><td>أداة رفع وتنزيل الأنابيب (Slip Type / Side Door / Single Joint)</td></tr><tr><td>Bails</td><td>أذرع تعليق الـElevators من الـTop Drive أو الـHook</td></tr><tr><td>Push Plate</td><td>كتف كاذب في AutoFill يستقبل الكيسنج لو عاّم أو خبط عائق</td></tr><tr><td>Circulator</td><td>وحدة الإحكام في AutoFill (Cup Seal + Gage Ring)</td></tr><tr><td>Cup Seal / Packer Cup</td><td>كوب مطاطي يعزل داخل الكيسنج أوتوماتيك</td></tr><tr><td>Gage Ring</td><td>حلقة توسيط وتوجيه الأداة داخل الكيسنج</td></tr><tr><td>AutoValve</td><td>صمام كروي يفتح داخل الكيسنج ويقفل خارجه</td></tr><tr><td>FlexHose</td><td>خرطوم مرن مقنّن 5000 psi لتوصيل سائل التعبئة/التدوير</td></tr><tr><td>Spacer</td><td>إطالة بين الـCrossover والـCirculator لضبط عمق الأداة (≤ 10 ft)</td></tr><tr><td>Crossover Sub</td><td>وصلة تحويل بين الـTop Drive والـHook Adaptor والأداة</td></tr><tr><td>Side Door Elevators</td><td>Elevators بباب جانبي تشترط B + C + F ≥ A</td></tr><tr><td>NDE</td><td>الفحص غير الإتلافي (Non-Destructive Examination)</td></tr><tr><td>MPI</td><td>فحص الجسيمات المغناطيسية (Magnetic Particle Inspection)</td></tr><tr><td>Load Test</td><td>اختبار تحميل موثق للمعدة</td></tr><tr><td>BPM</td><td>برميل في الدقيقة (Barrels Per Minute)</td></tr><tr><td>bbl/ft</td><td>برميل لكل قدم — وحدة سعة الكيسنج</td></tr><tr><td>Stop-Work Authority</td><td>حق أي عامل في إيقاف العمل عند وجود خطر</td></tr><tr><td>Lateral Load</td><td>تحميل جانبي على الأداة بسبب سوء المحاذاة أو حركة الكيسنج</td></tr><tr><td>Pinch Point</td><td>نقطة ضغط ممكن تحشر أو تقطع اليد</td></tr><tr><td>Latch</td><td>قفل تثبيت (في الـSlips أو الـFMS أو الـRod Hook)</td></tr></tbody>
+  </table></div>
+  </section>
+
+  <div class="callout info">
+    <b>ملاحظة مرجعية</b>
+    <p>الجداول العددية مختارة من أدلة DrawWorks AutoFill وMcCoy FMS 350-ton وJSPM SD Slips وBJ Tubular وMud King لأغراض التدريب والمراجعة. عند النشر العام أو الاستخدام التشغيلي، اعتمد أحدث إصدارات المصنع وإجراءات الشركة، وتأكد من ترخيص أي مرجع تنقله.</p>
+    <a class="btn btn-teal" href="modules/f3.html">راجع حسابات الـSpacer</a>
+    <a class="btn btn-outline" href="guide.html" style="margin-inline-start:8px">العودة إلى دليل المعدات</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>© <span id="year">2026</span> أكاديمية معدات الكيسنج — مادة تدريبية لفنيي معدات إنزال الكيسنج والتعامل مع المواسير.</div>
+    <div>
+      <a href="roadmap.html">خريطة المسار</a> ·
+      <a href="guide.html">دليل المعدات</a> ·
+      <a href="reference.html">المرجع</a> ·
+      <a href="exam.html">الاختبار النهائي</a> ·
+      <a href="resources.html">المصادر</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>

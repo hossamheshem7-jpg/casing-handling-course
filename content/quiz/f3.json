@@ -1,0 +1,57 @@
+[
+  {
+    "q": "ما معادلة حساب طول الـSpacer مع الـSlip Type Elevators؟",
+    "options": [
+      "F = A + B + C − D − E",
+      "F = A − B − C − D − E",
+      "F = (A × B) ÷ (C + D + E)",
+      "F = A − B + C − D + E"
+    ],
+    "answer": 1,
+    "explain": "المعادلة: F = A − B − C − D − E؛ حيث A طول الـBails، B المسافة من تعليق الـBails لأسفل الـTop Drive/Hook، C الـCrossover أو الـHook Adaptor، D طول الأداة، E من أسفل الـCirculator لنقطة تعليق الـBails. والشرط ألا يتجاوز F ‏10 ft."
+  },
+  {
+    "q": "ما الشرط الخاص بالـSide Door Elevators لحساب الـSpacer؟",
+    "options": [
+      "F = 0 دائمًا",
+      "B + C + F ≥ A",
+      "A + B ≥ C + F",
+      "F ≥ 10 ft"
+    ],
+    "answer": 1,
+    "explain": "مع الـSide Door Elevators لازم يكون الـCup Seal تحت قمة الـElevators وتحت الـCoupling وجوه الكيسنج، لذلك B + C + F ≥ A مع بقاء F ≤ 10 ft."
+  },
+  {
+    "q": "كام برميل لكل قدم (bbl/ft) لكيسنج 7\" وزن 38 lb/ft (ID = 5.920\") وفق Table 10؟",
+    "options": [
+      "0.0162",
+      "0.0238",
+      "0.0340",
+      "0.1545"
+    ],
+    "answer": 2,
+    "explain": "من Table 10: كيسنج 7\" وزن 38 lb/ft وID 5.920\" → 0.0340 bbl/ft. وده نفس الرقم المستخدم في مثال الدليل (0.0340 × 42 ft = 1.428 برميل)."
+  },
+  {
+    "q": "أداة AutoFill مقاس 13-5/8\" على Top Drive مع Spacer بطول 9 ft — ما أقصى ضغط تدوير مسموح؟",
+    "options": [
+      "3000 psi",
+      "2750 psi",
+      "2000 psi",
+      "1375 psi"
+    ],
+    "answer": 1,
+    "explain": "من Table 8 (Top Drive): 13-5/8\" مع Spacer 10 ft → 2000 psi، 9 ft → 2750 psi، 8 ft → 3000 psi، أقل من 7 ft → 3000 psi."
+  },
+  {
+    "q": "أداة AutoFill مقاس 16\" على Rotary Rig (Hook) مع Spacer بطول 10 ft — ما أقصى ضغط تدوير مسموح؟",
+    "options": [
+      "1500 psi",
+      "1000 psi",
+      "750 psi",
+      "500 psi"
+    ],
+    "answer": 2,
+    "explain": "على الـHook الضغط = نصف قيمة الـTop Drive (Table 9). لـ16\" مع Spacer 10 ft: قيمة Top Drive 1500 psi → على الـHook 750 psi."
+  }
+]
