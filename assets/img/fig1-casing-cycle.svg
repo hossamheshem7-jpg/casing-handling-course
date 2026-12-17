@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 250" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
   <rect width="1020" height="250" rx="18" fill="#f5f8fa"/>
-  <text x="990" y="36" text-anchor="end" font-size="20" font-weight="800" fill="#0b4f6c">دورة إنزال الوصلة — 5 خطوات تتكرر مع كل وصلة</text>
+  <text x="990" y="36" text-anchor="start" font-size="20" font-weight="800" fill="#0b4f6c">دورة إنزال الوصلة — 5 خطوات تتكرر مع كل وصلة</text>
 
   <!-- step 5 (leftmost in RTL flow) -->
   <g>

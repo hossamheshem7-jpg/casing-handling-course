@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
   <rect width="920" height="500" rx="18" fill="#f5f8fa"/>
-  <text x="890" y="36" text-anchor="end" font-size="20" font-weight="800" fill="#0b4f6c">آلية العض الذاتي للـSlips داخل الـMaster Bushing</text>
+  <text x="890" y="36" text-anchor="start" font-size="20" font-weight="800" fill="#0b4f6c">آلية العض الذاتي للـSlips داخل الـMaster Bushing</text>
 
   <!-- rotary table -->
   <rect x="90" y="130" width="740" height="240" rx="16" fill="#e3edf2" stroke="#b9cdd8" stroke-width="2"/>
-  <text x="120" y="355" font-size="13" fill="#3e5460">Rotary Table</text>
+  <text x="120" y="355" text-anchor="end" font-size="13" fill="#3e5460">Rotary Table</text>
 
   <!-- bowl walls -->
   <polygon points="170,140 270,140 350,340 250,340" fill="#9fb9c6" stroke="#5b7c8d" stroke-width="2"/>
@@ -42,7 +42,7 @@
     <line x1="460" y1="70" x2="460" y2="150" stroke="#c0392b" stroke-width="6"/>
     <polygon points="460,170 445,144 475,144" fill="#c0392b"/>
   </g>
-  <text x="556" y="112" text-anchor="end" font-size="14.5" font-weight="700" fill="#c0392b">وزن العمود لأسفل</text>
+  <text x="396" y="68" text-anchor="start" font-size="14.5" font-weight="700" fill="#c0392b">وزن العمود لأسفل</text>
 
   <!-- inward arrows -->
   <g>

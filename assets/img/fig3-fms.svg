@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
   <rect width="860" height="480" rx="18" fill="#f5f8fa"/>
-  <text x="830" y="34" text-anchor="end" font-size="19" font-weight="800" fill="#0b4f6c">الـFlush Mounted Spider (FMS) — منظر علوي داخل الراوتر</text>
+  <text x="830" y="34" text-anchor="start" font-size="19" font-weight="800" fill="#0b4f6c">الـFlush Mounted Spider (FMS) — منظر علوي داخل الراوتر</text>
 
   <!-- rotary table -->
   <circle cx="400" cy="250" r="196" fill="#e3edf2" stroke="#9fb9c6" stroke-width="2.5" stroke-dasharray="8 6"/>
@@ -61,8 +61,8 @@
   <!-- legend box -->
   <g>
     <rect x="24" y="384" width="300" height="78" rx="12" fill="#fff" stroke="#dbe5ea" stroke-width="2"/>
-    <text x="306" y="410" text-anchor="end" font-size="13.5" font-weight="700" fill="#0b4f6c">350 ton · 2000 psi · 34 gpm</text>
-    <text x="306" y="432" text-anchor="end" font-size="13" fill="#3e5460">دورة فتح/غلق كاملة: 6 ثوانٍ</text>
-    <text x="306" y="450" text-anchor="end" font-size="13" fill="#3e5460">يردّ عزمًا حتى 50,000 ft-lb للوصلة الأولى</text>
+    <text x="306" y="410" text-anchor="end" direction="ltr" font-size="13.5" font-weight="700" fill="#0b4f6c">350 ton · 2000 psi · 34 gpm</text>
+    <text x="306" y="432" text-anchor="start" font-size="13" fill="#3e5460">دورة فتح/غلق كاملة: 6 ثوانٍ</text>
+    <text x="306" y="450" text-anchor="start" font-size="13" fill="#3e5460">يردّ عزمًا حتى 50,000 ft-lb للوصلة الأولى</text>
   </g>
 </svg>

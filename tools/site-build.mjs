@@ -15,6 +15,9 @@ const byId = new Map(modules.map((m) => [m.id, m]));
 const BRAND = 'أكاديمية معدات الكيسنج';
 const BRAND_SUB = 'Casing & Handling Equipment — من الراوتر للبئر';
 const BRAND_MARK = 'CH';
+const SITE_URL = 'hossamheshem7-jpg.github.io/casing-handling-course';
+const PDF_HREF = 'assets/pdf/casing-handling-course.pdf';
+const PDF_DOWNLOAD = 'دورة-معدات-الكيسنج.pdf';
 
 const stageOrder = ['handtools', 'fillup', 'flush', 'spider'];
 const stageInfo = {
@@ -61,6 +64,23 @@ for (const m of modules) {
   quizById.set(m.id, JSON.parse(fs.readFileSync(path.join(CONTENT, 'quiz', `${m.id}.json`), 'utf8')));
 }
 const totalQuestions = [...quizById.values()].reduce((s, q) => s + q.length, 0);
+
+// Page numbers for the print book TOC, produced by `npm run pdf` (tools/make-pdf.mjs).
+let TOC_PAGES = {};
+try {
+  TOC_PAGES = JSON.parse(fs.readFileSync(path.join(CONTENT, 'toc-pages.json'), 'utf8'));
+} catch {
+  TOC_PAGES = {};
+}
+
+function mdToHtml(md) {
+  return marked
+    .parse(fixUnits(md), { gfm: true, breaks: false })
+    .replace(/<table>/g, '<div class="table-scroll"><table>')
+    .replace(/<\/table>/g, '</table></div>');
+}
+
+const OPTION_KEYS = ['أ', 'ب', 'ج', 'د'];
 
 const esc = (s) =>
   String(s == null ? '' : s)
@@ -134,6 +154,7 @@ function header(prefix, page) {
       ${link('reference.html', 'reference', 'المرجع')}
       ${link('exam.html', 'exam', 'الاختبار النهائي')}
       ${link('resources.html', 'resources', 'المصادر')}
+      <a class="nav-pdf" href="${prefix}${PDF_HREF}" download="${PDF_DOWNLOAD}" title="تحميل الدورة كاملة PDF">⬇️ تحميل PDF</a>
     </nav>
     <div class="header-progress" title="تقدمك في المسار">
       <div class="progress-top"><span>تقدمك</span><span data-progress-text>0%</span></div>
@@ -153,7 +174,8 @@ function footer(prefix) {
       <a href="${prefix}guide.html">دليل المعدات</a> ·
       <a href="${prefix}reference.html">المرجع</a> ·
       <a href="${prefix}exam.html">الاختبار النهائي</a> ·
-      <a href="${prefix}resources.html">المصادر</a>
+      <a href="${prefix}resources.html">المصادر</a> ·
+      <a href="${prefix}${PDF_HREF}" download="${PDF_DOWNLOAD}">⬇️ تحميل PDF</a>
     </div>
   </div>
 </footer>`;
@@ -218,6 +240,7 @@ function buildHome() {
         <p class="lead">مسار متخصص في معدات إنزال الكيسنج والتعامل مع المواسير، منظّم حول أربع عائلات: <b>الهاند تولز</b>، <b>الفيل-أب (AutoFill)</b>، <b>الفلاش (FMS)</b>، و<b>الاسبيدر التقليدي</b> — مين يمسك الوزن، مين يلف الوصلة، ومين يعبّي البئر، وإزاي تفضل العملية آمنة من أول وصلة لآخرها.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="modules/h1.html">ابدأ الوحدة الأولى</a>
+          <a class="btn btn-ghost" href="${PDF_HREF}" download="${PDF_DOWNLOAD}">⬇️ تحميل الدورة PDF</a>
           <a class="btn btn-ghost" href="guide.html">دليل المعدات</a>
         </div>
         <div class="stats" style="margin-top:34px">
@@ -280,6 +303,17 @@ function buildHome() {
       <article class="module-card"><div class="icon">1️⃣</div><h3>افهم المعدة</h3><p>كل وحدة تبدأ بأهداف واضحة، ثم شرح مبسّط ورسومات توضيحية وجداول من أدلة المصنعين.</p></article>
       <article class="module-card"><div class="icon">2️⃣</div><h3>احسب ثم شغّل</h3><p>معادلات الـSpacer والتعبئة والتصرف، ثم إجراء تشغيل خطوة بخطوة تقدر تنفذه في الوردية.</p></article>
       <article class="module-card"><div class="icon">3️⃣</div><h3>افحص ثم شخّص</h3><p>جدول صيانة وأعطال شائعة وحالات واقعية في كل وحدة، مع قواعد سلامة غير قابلة للتفاوض.</p></article>
+    </div>
+    <div class="summary-box trs-highlight" style="margin-top:26px">
+      <div>
+        <span class="badge amber">نسخة PDF كاملة</span>
+        <h3 style="margin-top:10px">حمّل الدورة كلها في ملف واحد</h3>
+        <p>${totalModules} وحدة + المرجع الرقمي + إجابات الاختبارات الذاتية (${totalQuestions} سؤالًا) في ملف PDF منسّق للطباعة والمراجعة بدون إنترنت.</p>
+      </div>
+      <div class="trs-actions">
+        <a class="btn btn-primary" href="${PDF_HREF}" download="${PDF_DOWNLOAD}">⬇️ تحميل PDF</a>
+        <a class="btn btn-outline" href="print.html">نسخة الطباعة</a>
+      </div>
     </div>
     <div class="summary-box" style="margin-top:26px">
       <h3 style="margin-top:0">جاهز للاختبار النهائي؟</h3>
@@ -576,10 +610,7 @@ function practiceBlock(m) {
 
 function buildModule(m) {
   const md = fs.readFileSync(path.join(CONTENT, `${m.id}.md`), 'utf8');
-  const body = marked
-    .parse(fixUnits(md), { gfm: true, breaks: false })
-    .replace(/<table>/g, '<div class="table-scroll"><table>')
-    .replace(/<\/table>/g, '</table></div>');
+  const body = mdToHtml(md);
   const quiz = quizById.get(m.id);
 
   const idx = modules.findIndex((x) => x.id === m.id);
@@ -612,6 +643,7 @@ function buildModule(m) {
       <span>${fmtMinutes(m.minutes)}</span>
       <span>5 أسئلة · النجاح <bdi>80%</bdi></span>
       <button class="btn btn-ghost" type="button" onclick="window.print()" style="padding:5px 12px;font-size:12.5px">طباعة الوحدة</button>
+      <a class="btn btn-ghost" href="../${PDF_HREF}" download="${PDF_DOWNLOAD}" style="padding:5px 12px;font-size:12.5px">⬇️ تحميل الكتاب PDF</a>
     </div>
   </div>
 </section>
@@ -658,7 +690,7 @@ function refTable(headers, rows, note = '') {
   </table></div>${note ? `<p class="table-note">${note}</p>` : ''}`;
 }
 
-function buildReference() {
+function referenceBody() {
   const basicLimits = refTable(
     ['مقاس أداة AutoFill', 'أقصى حرارة', 'أقصى تصرف عبر الـAutoValve (BPM)'],
     [
@@ -896,20 +928,7 @@ function buildReference() {
     ]
   );
 
-  const content = `
-<section class="module-hero">
-  <div class="container">
-    <div class="crumbs"><a href="index.html">الرئيسية</a> · <a href="guide.html">دليل المعدات</a> · المرجع</div>
-    <h1>المرجع الرقمي لمعدات إنزال الكيسنج</h1>
-    <p class="sub">حدود AutoFill وضغط التدوير، جدول Spaceout، سعة الكيسنج ومعادلات المضخة، عزم الربط وفترات الفحص، مواصفات FMS 350-ton، الاسبيدر التقليدي، جدول أعطال سريع، حالات واقعية، وتحويلات الوحدات.</p>
-    <div class="meta">
-      <span>مرجع تدريبي</span>
-      <span>${totalModules} وحدات مرتبطة</span>
-      <span>يُحدَّث مع إصدارات المصنع</span>
-    </div>
-  </div>
-</section>
-
+  return `
 <div class="container ref-wrap">
   <div class="callout warn">
     <b>اقرأ هذا قبل أي رقم</b>
@@ -1037,6 +1056,24 @@ function buildReference() {
     <a class="btn btn-outline" href="guide.html" style="margin-inline-start:8px">العودة إلى دليل المعدات</a>
   </div>
 </div>`;
+}
+
+function buildReference() {
+  const content = `
+<section class="module-hero">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">الرئيسية</a> · <a href="guide.html">دليل المعدات</a> · المرجع</div>
+    <h1>المرجع الرقمي لمعدات إنزال الكيسنج</h1>
+    <p class="sub">حدود AutoFill وضغط التدوير، جدول Spaceout، سعة الكيسنج ومعادلات المضخة، عزم الربط وفترات الفحص، مواصفات FMS 350-ton، الاسبيدر التقليدي، جدول أعطال سريع، حالات واقعية، وتحويلات الوحدات.</p>
+    <div class="meta">
+      <span>مرجع تدريبي</span>
+      <span>${totalModules} وحدات مرتبطة</span>
+      <span>يُحدَّث مع إصدارات المصنع</span>
+    </div>
+  </div>
+</section>
+
+${referenceBody()}`;
 
   return layout({
     title: `المرجع — معدات إنزال الكيسنج | ${BRAND}`,
@@ -1179,6 +1216,248 @@ function buildResources() {
   });
 }
 
+/* ---------------- print book (print.html → PDF) ---------------- */
+function printTocRow(anchor, code, name) {
+  const page = TOC_PAGES[anchor] != null ? String(TOC_PAGES[anchor]) : '';
+  return `<a class="toc-row" href="#${anchor}"><span class="toc-code">${code}</span><span class="toc-name">${name}</span><span class="toc-dots" aria-hidden="true"></span><span class="toc-page" data-toc-page="${anchor}">${page}</span></a>`;
+}
+
+function printQuiz(m, quiz) {
+  return `<div class="mod-quiz">
+    <h2>اختبار الوحدة — ${m.code}</h2>
+    <p class="quiz-hint">${quiz.length} أسئلة قصيرة. اختر الإجابة بنفسك ثم راجع «إجابات الاختبارات الذاتية» في نهاية الكتاب.</p>
+    <ol class="quiz-list">${quiz
+      .map(
+        (item) => `<li class="quiz-q">
+        <p class="q-text">${rich(item.q)}</p>
+        <div class="q-opts">${item.options
+          .map((o, i) => `<div class="opt-row"><span class="opt-key">${OPTION_KEYS[i] || i + 1}</span><span>${rich(o)}</span></div>`)
+          .join('')}</div>
+      </li>`
+      )
+      .join('')}</ol>
+  </div>`;
+}
+
+function buildPrint() {
+  const year = new Date().getFullYear();
+  const hours = Math.floor(totalMinutes / 60);
+  const mins = totalMinutes % 60;
+
+  const coverFamilies = {
+    handtools: 'Hand Slips · Master Bushing · Elevators · Power Tongs · Safety Clamps',
+    fillup: 'AutoFill: المكوّنات · الحدود · الحسابات · التشغيل · الصيانة · الأعطال',
+    flush: 'McCoy FMS 350-ton: المواصفات · العزم · التشغيل · الأعطال والسلامة',
+    spider: 'Hinged Casing Spider · UC Slips · المقارنة والسلامة الشاملة'
+  };
+
+  const cover = `<section class="book-cover" id="cover">
+  <div class="book-cover-inner">
+    <div class="cv-top">
+      <div class="cv-brand"><span class="cv-mark" aria-hidden="true">${BRAND_MARK}</span><div><b>${BRAND}</b><small>Casing &amp; Handling Equipment</small></div></div>
+      <span class="cv-edition">نسخة PDF · ${year}</span>
+    </div>
+    <div class="cv-main">
+      <span class="cv-kicker">4 عائلات معدات · ${totalModules} وحدة تدريبية · ${totalQuestions} سؤالًا</span>
+      <h1>من <em>الراوتر</em> إلى <em>البئر</em></h1>
+      <p class="cv-title">دورة معدات إنزال الكيسنج والتعامل مع المواسير</p>
+      <p class="cv-lead">مرجع تدريبي عربي متكامل لفنيي معدات إنزال الكيسنج: الهاند تولز، الفيل-أب (AutoFill)، الفلاش (FMS)، والاسبيدر التقليدي — من أول دورة إنزال الوصلة، إلى الحسابات والحدود والتشغيل والصيانة والأعطال والسلامة.</p>
+      <div class="cv-stats">
+        <div><b>${totalModules}</b><span>وحدة تدريبية</span></div>
+        <div><b>${totalQuestions}</b><span>سؤال اختبار</span></div>
+        <div><b>4</b><span>عائلات معدات</span></div>
+        <div><b>${hours}س ${mins}د</b><span>إجمالي مدة التدريب (${totalMinutes} دقيقة)</span></div>
+      </div>
+      <div class="cv-families">
+        ${stageOrder
+          .map((stage) => {
+            const s = stageInfo[stage];
+            const list = modules.filter((m) => m.stage === stage);
+            return `<div class="cv-family"><span class="cv-fi" aria-hidden="true">${s.icon}</span><div><b>${s.label}</b><small>${list[0].code}–${list[list.length - 1].code} · ${coverFamilies[stage]}</small></div></div>`;
+          })
+          .join('\n        ')}
+      </div>
+      <div class="cv-actions">
+        <a class="cv-btn" href="#toc">ابدأ القراءة — المحتويات</a>
+        <a class="cv-btn ghost" href="#appendix-reference">المرجع الرقمي</a>
+      </div>
+    </div>
+    <div class="cv-foot">
+      <span class="cv-url" dir="ltr">${SITE_URL}</span>
+      <span>${totalModules} وحدة · المرجع الرقمي · إجابات الاختبارات</span>
+    </div>
+  </div>
+</section>`;
+
+  const tocGroups = [
+    ...stageOrder.map((stage) => {
+      const s = stageInfo[stage];
+      const list = modules.filter((m) => m.stage === stage);
+      return `<div class="toc-group">
+      <h2><span class="toc-gnum">${s.num}</span>${s.icon} ${s.label}</h2>
+      ${list.map((m) => printTocRow(`mod-${m.id}`, m.code, esc(m.title))).join('\n      ')}
+    </div>`;
+    }),
+    `<div class="toc-group">
+      <h2><span class="toc-gnum">+</span>ملاحق الكتاب</h2>
+      ${printTocRow('appendix-reference', 'REF', 'المرجع الرقمي: الحدود والضغط والعزم والمواصفات والتحويلات')}
+      ${printTocRow('answers', 'KEY', `إجابات الاختبارات الذاتية (${totalQuestions} سؤالًا بالشرح)`)}
+    </div>`
+  ].join('\n    ');
+
+  const toc = `<section class="book-toc" id="toc">
+  <h1 class="toc-title">المحتويات</h1>
+  <p class="toc-intro">${totalModules} وحدة تدريبية موزعة على أربع عائلات معدات، ثم ملحق مرجعي بالجداول والحدود، ثم إجابات الاختبارات الذاتية بالشرح. كل وحدة تبدأ في صفحة جديدة.</p>
+  ${tocGroups}
+</section>`;
+
+  const moduleSections = modules
+    .map((m) => {
+      const dom = domainInfo[m.part];
+      const st = stageInfo[m.stage];
+      const md = fs.readFileSync(path.join(CONTENT, `${m.id}.md`), 'utf8').replace(/^#\s+.*\r?\n+/, '');
+      const body = mdToHtml(md).replace(/\.\.\/assets\/img\//g, 'assets/img/');
+      const quiz = quizById.get(m.id);
+      return `<section class="book-module" id="mod-${m.id}">
+  <header class="mod-head">
+    <div class="mod-top">
+      <span class="mod-stage">العائلة ${st.num} · ${st.icon} ${st.label}</span>
+      <span class="mod-code">${m.code}</span>
+    </div>
+    <h1>${esc(m.title)}</h1>
+    <p class="mod-sub">${esc(m.subtitle)}</p>
+    <div class="mod-meta">
+      <span class="badge ${dom.cls}">${dom.label}</span>
+      <span class="badge stage-${m.stage}">${st.label}</span>
+      <span>${fmtMinutes(m.minutes)}</span>
+      <span>5 أسئلة</span>
+    </div>
+  </header>
+  <div class="obj-box">
+    <h3>أهداف الوحدة</h3>
+    <ul>${m.objectives.map((o) => `<li>${esc(o)}</li>`).join('')}</ul>
+  </div>
+  <div class="mod-body">
+${body}
+  </div>
+  ${practiceBlock(m)}
+  ${printQuiz(m, quiz)}
+</section>`;
+    })
+    .join('\n\n');
+
+  const appendix = `<section class="book-appendix" id="appendix-reference">
+  <header class="mod-head mod-head-alt">
+    <div class="mod-top">
+      <span class="mod-stage">ملحق مرجعي · مراجعة سريعة</span>
+      <span class="mod-code">REF</span>
+    </div>
+    <h1>المرجع الرقمي لمعدات إنزال الكيسنج</h1>
+    <p class="mod-sub">حدود AutoFill وضغط التدوير، جدول Spaceout، سعة الكيسنج ومعادلات المضخة، عزم الربط وفترات الفحص، مواصفات FMS 350-ton، الاسبيدر التقليدي، أعطال سريعة، حالات واقعية، وتحويلات الوحدات.</p>
+  </header>
+  ${referenceBody()}
+</section>`;
+
+  const answers = `<section class="book-answers" id="answers">
+  <header class="mod-head mod-head-alt">
+    <div class="mod-top">
+      <span class="mod-stage">مراجعة · ${totalQuestions} سؤالًا</span>
+      <span class="mod-code">KEY</span>
+    </div>
+    <h1>إجابات الاختبارات الذاتية</h1>
+    <p class="mod-sub">الإجابة الصحيحة وشرح مختصر لكل سؤال من أسئلة الوحدات الخمس عشرة. راجع السؤال أولًا وحاول الإجابة قبل النظر هنا.</p>
+  </header>
+  ${modules
+    .map((m) => {
+      const quiz = quizById.get(m.id);
+      return `<div class="ans-block">
+    <h2><span class="ans-code">${m.code}</span>${esc(m.title)}</h2>
+    <ol class="ans-list">${quiz
+      .map((item) => {
+        const key = OPTION_KEYS[item.answer] || item.answer + 1;
+        return `<li>
+        <div class="ans-correct"><span class="ans-label">الإجابة الصحيحة</span><span class="ans-key">${key}</span><span class="ans-text">${rich(item.options[item.answer])}</span></div>
+        <p class="ans-explain">${rich(item.explain)}</p>
+      </li>`;
+      })
+      .join('')}</ol>
+  </div>`;
+    })
+    .join('\n  ')}
+</section>`;
+
+  const backCover = `<section class="book-back" id="back-cover">
+  <div class="back-inner">
+    <div>
+      <div class="cv-brand"><span class="cv-mark" aria-hidden="true">${BRAND_MARK}</span><div><b>${BRAND}</b><small>Casing &amp; Handling Equipment — من الراوتر للبئر</small></div></div>
+      <h2>خلصت النسخة… والمرجع معاك</h2>
+      <p>هذه النسخة الكاملة من دورة معدات إنزال الكيسنج والتعامل مع المواسير: ${totalModules} وحدة تدريبية، ${totalQuestions} سؤالًا مع الإجابات والشرح، وملحق مرجعي بالجداول والحدود والتحويلات.</p>
+      <ul class="back-list">
+        <li><b>للمراجعة السريعة:</b> ارجع للملحق المرجعي في نهاية الكتاب.</li>
+        <li><b>للاختبار:</b> جرّب الاختبار النهائي (20 سؤالًا عشوائيًا، 25 دقيقة، النجاح 70%) على الموقع.</li>
+        <li><b>للنسخة التفاعلية:</b> الموقع فيه اختبارات قصيرة لكل وحدة وتتبّع للتقدم.</li>
+      </ul>
+    </div>
+    <div class="back-foot">
+      <div class="back-url" dir="ltr">${SITE_URL}</div>
+      <p class="back-note">تنبيه: هذه المادة تدريبية. القيم العددية مختارة من أدلة المصنعين لأغراض التدريب والمراجعة، ويجب التحقق منها مقابل أحدث إصدارات أدلة المصنع وشهادات المعدة وإجراءات الشركة قبل أي استخدام تشغيلي.</p>
+      <div class="back-copy">© ${year} ${BRAND} · نسخة PDF</div>
+    </div>
+  </div>
+</section>`;
+
+  const outline = {
+    meta: {
+      title: 'دورة معدات إنزال الكيسنج والتعامل مع المواسير — النسخة الكاملة',
+      author: BRAND,
+      subject: 'دورة تدريبية عربية في معدات إنزال الكيسنج: الهاند تولز، الفيل-أب (AutoFill)، الفلاش (FMS)، والاسبيدر التقليدي',
+      keywords: 'casing handling, casing running, AutoFill, FMS, casing spider, hand slips, معدات الكيسنج, إنزال الكيسنج',
+      creator: 'Casing & Handling Course (tools/site-build.mjs + tools/make-pdf.mjs)'
+    },
+    outline: [
+      { level: 1, title: 'الغلاف', page: 1 },
+      { level: 1, title: 'المحتويات', anchor: 'toc' },
+      ...stageOrder.flatMap((stage) => {
+        const s = stageInfo[stage];
+        const list = modules.filter((m) => m.stage === stage);
+        return [
+          { level: 1, title: `${s.num} — ${s.label}`, anchor: `mod-${list[0].id}` },
+          ...list.map((m) => ({ level: 2, title: `${m.code} — ${m.title}`, anchor: `mod-${m.id}` }))
+        ];
+      }),
+      { level: 1, title: 'الملحق: المرجع الرقمي', anchor: 'appendix-reference' },
+      { level: 1, title: 'إجابات الاختبارات الذاتية', anchor: 'answers' }
+    ]
+  };
+
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دورة معدات إنزال الكيسنج — النسخة الكاملة PDF | ${BRAND}</title>
+<meta name="description" content="النسخة الكاملة للطباعة والتحميل PDF من دورة معدات إنزال الكيسنج: ${totalModules} وحدة تدريبية، المرجع الرقمي، وإجابات الاختبارات الذاتية.">
+<meta name="theme-color" content="#0b4f6c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230b4f6c'/><text x='50' y='70' font-size='46' text-anchor='middle' fill='%23ffd75e' font-family='Arial' font-weight='bold'>CH</text></svg>">
+<link rel="stylesheet" href="assets/css/print.css">
+</head>
+<body class="book">
+<div class="print-toolbar">
+  <span>النسخة الكاملة للكتاب — ${totalModules} وحدة + المرجع + الإجابات</span>
+  <a class="tb-btn" href="${PDF_HREF}" download="${PDF_DOWNLOAD}">⬇️ تحميل PDF</a>
+  <button class="tb-btn alt" type="button" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+</div>
+${cover}
+${toc}
+${moduleSections}
+${appendix}
+${answers}
+${backCover}
+<script type="application/json" id="pdf-outline">${jsonForScript(outline)}</script>
+</body>
+</html>`;
+}
+
 /* ---------------- write ---------------- */
 fs.mkdirSync(MODULES_DIR, { recursive: true });
 fs.mkdirSync(JS_DIR, { recursive: true });
@@ -1189,6 +1468,7 @@ fs.writeFileSync(path.join(ROOT, 'guide.html'), buildGuide(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'reference.html'), buildReference(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'exam.html'), buildExam(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'resources.html'), buildResources(), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'print.html'), buildPrint(), 'utf8');
 
 for (const m of modules) {
   fs.writeFileSync(path.join(MODULES_DIR, `${m.id}.html`), buildModule(m), 'utf8');
@@ -1213,6 +1493,6 @@ fs.writeFileSync(path.join(JS_DIR, 'exam-data.js'), examJs, 'utf8');
 
 console.log('modules:', totalModules);
 console.log('quiz questions in bank:', totalQuestions);
-console.log('pages written:', 6 + totalModules);
+console.log('pages written:', 6 + totalModules, '(+ print.html)');
 
 

@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node tools/site-build.mjs",
+    "pdf": "node tools/make-pdf.mjs",
     "serve": "python -m http.server 8767 --bind 127.0.0.1"
   },
   "dependencies": {

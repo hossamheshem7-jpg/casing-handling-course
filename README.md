@@ -15,6 +15,7 @@
 - **6 رسومات توضيحية SVG** في `assets/img/`.
 - **تتبع تقدم** عبر `localStorage` (المفاتيح `chc-progress-v1` و`chc-exam-best-v1`)، وصفحات وحدات قابلة للطباعة.
 - **مرجع رقمي** لحدود AutoFill وضغط التدوير وجدول Spaceout وسعة الكيسنج ومعادلات أشواط المضخة وعزم الربط وفترات الفحص ومواصفات FMS 350-ton والاسبيدر التقليدي وجدول أعطال سريع وحالات واقعية وتحويلات الوحدات والمصطلحات.
+- **نسخة PDF كاملة** (`assets/pdf/casing-handling-course.pdf`): كتاب يضم الغلاف، فهرسًا بأرقام الصفحات، الوحدات الخمس عشرة كاملةً بأهدافها وطبقتها التطبيقية واختباراتها، المرجع الرقمي، وإجابات الاختبارات الذاتية بالشرح — بخط Tajawal مدمج وفهرس Bookmarks في قارئ PDF. متاح للتحميل من زر «تحميل PDF» في كل صفحات الموقع.
 
 ## الصفحات
 
@@ -27,6 +28,8 @@
 | `exam.html` | الاختبار النهائي |
 | `resources.html` | المصادر الخمسة وكيف تستخدمها |
 | `modules/h1.html` … `s3.html` | وحدات التدريب الخمس عشرة |
+| `print.html` | نسخة الكتاب الكاملة للطباعة/الحفظ PDF (المصدر المباشر لملف PDF) |
+| `assets/pdf/casing-handling-course.pdf` | الكتاب الكامل جاهزًا للتحميل PDF |
 
 ## البناء
 
@@ -35,10 +38,31 @@ npm install
 npm run build
 ```
 
-يولّد البناء الصفحات و`assets/js/exam-data.js` من:
+يولّد البناء الصفحات و`assets/js/exam-data.js` و`print.html` من:
 - `content/modules.json` — بيانات الوحدات والطبقة التطبيقية.
 - `content/h1.md` … `s3.md` — نص الوحدات.
 - `content/quiz/h1.json` … `s3.json` — أسئلة الاختبارات.
+
+## توليد نسخة PDF
+
+```bash
+npm run pdf
+```
+
+الخطوات:
+1. يبني الموقع وصفحة `print.html` عبر `tools/site-build.mjs`.
+2. يطبع `print.html` عبر Chrome/Edge في وضع headless إلى PDF.
+3. يستخرج أرقام صفحات الفهرس من الـNamed Destinations في PDF، يكتبها في `content/toc-pages.json`، ثم يعيد البناء والطباعة حتى تستقر الأرقام (عادةً دورتان).
+4. يضيف أرقام الصفحات في الفوتر وفهرس Bookmarks وبيانات الملف عبر `tools/pdf-post.py` (PyMuPDF)، ويكتب الناتج إلى `assets/pdf/casing-handling-course.pdf`.
+
+المتطلبات:
+- Node.js وChrome أو Edge (أو حدد مسار المتصفح في `CHROME_PATH`).
+- Python 3 مع PyMuPDF (`pip install pymupdf`) — اختياري، لكن بدونه لا تُضاف أرقام الفهرس ولا الفوتر ولا الـBookmarks (يُستخدم PDF الخام من المتصفح).
+
+ملاحظات:
+- خطوط Tajawal (عربي + لاتيني، أوزان 400/500/700/800) مستضافة محليًا في `assets/fonts/` ويستخدمها `assets/css/print.css`، فيُطبع الـPDF بدون إنترنت.
+- `content/toc-pages.json` ملف مولّد يُحدَّث تلقائيًا مع كل `npm run pdf`.
+- أي تعديل في المحتوى يحتاج إعادة `npm run pdf` لتحديث الكتاب.
 
 ## المعاينة محليًا
 

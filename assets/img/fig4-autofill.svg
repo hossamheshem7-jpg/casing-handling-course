@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 660" font-family="Tajawal, Segoe UI, Tahoma, sans-serif" direction="rtl">
   <rect width="880" height="660" rx="18" fill="#f5f8fa"/>
-  <text x="850" y="34" text-anchor="end" font-size="19" font-weight="800" fill="#0b4f6c">منظومة DrawWorks AutoFill — من الـTop Drive للـAutoValve</text>
+  <text x="850" y="34" text-anchor="start" font-size="19" font-weight="800" fill="#0b4f6c">منظومة DrawWorks AutoFill — من الـTop Drive للـAutoValve</text>
 
   <!-- top drive -->
   <rect x="250" y="54" width="200" height="50" rx="10" fill="#0b4f6c"/>
@@ -13,8 +13,8 @@
   <line x1="320" y1="216" x2="380" y2="216" stroke="#5b7c8d" stroke-width="2"/>
   <!-- spacer bracket -->
   <path d="M292 120 L276 120 L276 248 L292 248" fill="none" stroke="#c0392b" stroke-width="2.5"/>
-  <text x="266" y="176" text-anchor="end" font-size="13.5" font-weight="700" fill="#c0392b">Spacers</text>
-  <text x="266" y="196" text-anchor="end" font-size="13" fill="#c0392b">≤ 10 ft</text>
+  <text x="266" y="176" text-anchor="start" font-size="13.5" font-weight="700" fill="#c0392b">Spacers</text>
+  <text x="266" y="196" text-anchor="end" direction="ltr" font-size="13" fill="#c0392b">≤ 10 ft</text>
 
   <!-- circulator -->
   <rect x="286" y="262" width="128" height="74" rx="10" fill="#e0a800" stroke="#8a6700" stroke-width="2.5"/>
@@ -52,11 +52,11 @@
   </g>
 
   <!-- callouts right -->
-  <g font-size="13.5" fill="#12232e">
+  <g font-size="13.5" fill="#12232e" text-anchor="end">
     <line x1="394" y1="144" x2="560" y2="132" stroke="#5b7c8d" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text x="568" y="128" font-weight="700">Crossover + Spacers</text>
     <text x="568" y="148" font-size="12.5" fill="#3e5460">عزم ربط الوصلات: 15,000 ft-lb</text>
-    <text x="568" y="166" font-size="12.5" fill="#3e5460">(5,000 للمقاس 4-1/2″–5-1/2″)</text>
+    <text x="568" y="166" font-size="12.5" fill="#3e5460">(5,000 للمقاس <tspan direction="ltr" unicode-bidi="embed">4-1/2″–5-1/2″</tspan>)</text>
 
     <line x1="414" y1="296" x2="560" y2="250" stroke="#8a6700" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text x="568" y="246" font-weight="700" fill="#8a6700">Circulator Assembly</text>
